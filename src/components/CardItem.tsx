@@ -1,24 +1,27 @@
-import React, { useRef, useState } from "react"
+import React, { useRef, useState, type CSSProperties } from "react"
 import { type Card } from "../Context/CardContext"
 interface CardItemProps {
     card: Card,
     question: string,
     answer: string,
     editCard: (card: Card) => Promise<void>,
-    removeCard: (id: string) => Promise<void>
+    removeCard: (id: string) => Promise<void>,
+    style: CSSProperties
 }
-const CardItem = ({ card, question, answer, editCard, removeCard }: CardItemProps) => {
+const CardItem = ({ card, question, answer, editCard, removeCard, className, style, editingId, setEditingId }: CardItemProps) => {
     const questionInputRef = useRef<HTMLParagraphElement>(null)
     const answerInputRef = useRef<HTMLParagraphElement>(null)
-    const [isEditable, setIsEditable] = useState(false)
+    const isEditing = editingId === card.id
 
     function editHandler() {
         const questionInput = questionInputRef.current
         const answerInput = answerInputRef.current
         if (!questionInput || !answerInput) return
 
-        if (!isEditable) {
-            setIsEditable(true)
+        if (!isEditing && editingId !== null) return
+
+        if (!isEditing) {
+            setEditingId(card.id)
 
             questionInput.contentEditable = 'true'
             questionInput.focus()
@@ -37,14 +40,20 @@ const CardItem = ({ card, question, answer, editCard, removeCard }: CardItemProp
                 id: card.id,
                 question: questionInput.textContent,
                 answer: answerInput.textContent
-
             }
             editCard(newCard)
             questionInput.contentEditable = 'false'
             answerInput.contentEditable = 'false'
-            setIsEditable(false)
+            setEditingId(null)
         }
 
+    }
+    function canceleHandler() {
+        setEditingId(null)
+    }
+    function removeHandler() {
+        removeCard(card.id)
+        setEditingId(null)
     }
     function keydownHandler(e: React.KeyboardEvent<HTMLParagraphElement>) {
         if (e.key === 'Enter') {
@@ -65,16 +74,29 @@ const CardItem = ({ card, question, answer, editCard, removeCard }: CardItemProp
         }
     }
     return (
-        <div className="card">
-            <p ref={questionInputRef} onKeyDown={keydownHandler} className={isEditable ? 'is-editable' : ''}>{question}</p>
-            <p ref={answerInputRef} className={isEditable ? 'is-editable' : ''}>{answer}</p>
-            <button
-                onClick={editHandler}
-                className={isEditable ? 'fade-out' : 'fade-in'}>
-                {isEditable ? 'Save' : 'Edit'}
-            </button>
-            <button onClick={() => removeCard(card.id)}>Remove</button>
-        </div>
+        <div className="test">
+            <div className={`card ${className == 0 ? 'fourth-card' :
+                className == 1 ? 'third-card' :
+                    className == 2 ? 'second-card' :
+                        className == 3 ? 'first-card' : ''
+                }`} style={{ backgroundColor: style }}>
+                <div className="card-content">
+                    <label htmlFor="">Question</label>
+                    <p ref={questionInputRef} onKeyDown={keydownHandler} className={isEditing ? 'is-editable' : ''}>{question}</p>
+                    <label htmlFor="">Answer</label>
+                    <p ref={answerInputRef} className={isEditing ? 'is-editable' : ''}>{answer}</p>
+                </div>
+            </div>
+            <div className="btn-container">
+                <button
+                    onClick={editHandler}
+                    className={isEditing ? 'fade-out' : 'fade-in'}>
+                    {isEditing ? 'Save' : 'Edit'}
+                </button>
+                <button onClick={canceleHandler} className={`${isEditing ? 'cancele-edit' : 'hide-cancele'}`} > Cancele</button>
+                <button onClick={removeHandler}>Remove</button>
+            </div>
+        </div >
     )
 }
 export default CardItem
