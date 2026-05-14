@@ -1,17 +1,58 @@
-import React, { useContext, useState } from "react"
+import React, { useContext, useRef, useState } from "react"
 import { cardContext } from "../Context/CardContext"
 import { type NewCard } from "../Context/CardContext"
 import { useNavigate } from "react-router-dom"
-
+import FlashCard from "../components/FlashCard"
 
 export default function Home() {
+
     const [question, setQuestion] = useState<string>('')
     const [answer, setAnswer] = useState<string>('')
+    const [currentIndex, setCurrentIndex] = useState(0)
     const navigate = useNavigate()
+
+    const example = [
+        {
+            "id": "4",
+            question: question,
+            answer: answer,
+            theme: {
+                background: '#f4c2df',
+                text: '#d3509b'
+            }
+        }, {
+            "id": "3",
+            question: question,
+            answer: answer,
+            theme: {
+                background: '#cfecf3',
+                text: '#69b5c6'
+            }
+        },
+        {
+            theme: {
+                background: "#daf9de",
+                text: '#7dda8a'
+            },
+            question: question,
+            answer: answer,
+            "id": "2"
+        },
+        {
+            theme: {
+                background: '#f7e8da',
+                text: '#faad65'
+            },
+            question: question,
+            answer: answer,
+            "id": "1"
+        }
+    ]
+    const [cardsToShow, setCardsToShow] = useState(example)
 
     const context = useContext(cardContext)
     if (!context) return <p>Loading...</p>
-    const { addCard, cards } = context
+    const { addCard, showAnswer, animationHandler, nextAnimation, answerHandler, liveQuestion, liveAnswer } = context
 
     // handle new card data
     function submitHandler(e: React.SubmitEvent<HTMLFormElement>) {
@@ -20,41 +61,77 @@ export default function Home() {
         const newCard: NewCard = {
             question: question,
             answer: answer
-
         }
+
         addCard(newCard)
+
+        animationHandler()
+        setTimeout(() => {
+            animationHandler()
+        }, 700);
+        setTimeout(() => {
+            setCurrentIndex(prev => {
+                if (prev >= cardsToShow.length - 1) setCardsToShow(prev => [...prev, ...example])
+
+                return prev + 1
+
+            })
+        }, 700);
     }
 
-    // Slice the first five cards to be shown
-    const cardsToShow = cards.slice(0, 5)
-    return (
-        <div className="container">
-            <form onSubmit={submitHandler} className="new-card-form">
-                <label htmlFor="input-quesstion">Question:</label>
-                <input id="input-quesstion"
-                    type="text"
-                    value={question}
-                    onChange={(e) => setQuestion(e.target.value)} />
 
-                <label htmlFor="input-response">Response:</label>
-                <input id="input-response"
-                    type="text"
-                    value={answer}
-                    onChange={(e) => setAnswer(e.target.value)} />
-                <button>Add Card</button>
+    return (
+        <div className="container page">
+            <form onSubmit={submitHandler} className="new-card-form">
+                <div>
+                    <label htmlFor="input-quesstion">Question:</label>
+                    <input id="input-quesstion"
+                        type="text"
+                        value={question}
+                        onChange={(e) => setQuestion(e.target.value)} />
+
+                </div>
+                <div>
+                    <label htmlFor="input-response">Response:</label>
+                    <input id="input-response"
+                        type="text"
+                        value={answer}
+                        onChange={(e) => setAnswer(e.target.value)}
+                        onFocus={() => answerHandler()}
+                        onBlur={() => answerHandler()} />
+                </div>
+                <button>Add</button>
             </form>
             <div onClick={() => navigate('/cards')} className="cards-preview">
-                {
-                    cardsToShow.map(cart =>
-                        <div key={cart.id} className="cart">
-                            <p>{cart.question}</p>
-                            <p>{cart.answer}</p>
-                        </div>
-                    )
-                }
-            </div>
-            <div className="home-footer">
-                <button id="practice-btn" onClick={() => navigate('/practice')}>Practice</button>
+                <FlashCard
+                    key={`${currentIndex + 3}`}
+                    cards={cardsToShow}
+                    currentIndex={currentIndex}
+                    type={'zero'}
+                />
+                <FlashCard
+                    key={`${currentIndex + 2}`}
+                    cards={cardsToShow}
+                    currentIndex={currentIndex}
+                    type={'first'}
+                />
+                <FlashCard
+                    key={`${currentIndex + 1}`}
+                    cards={cardsToShow}
+                    currentIndex={currentIndex}
+                    type={'second'}
+                />
+                <FlashCard
+                    key={`${currentIndex}`}
+                    cards={cardsToShow}
+                    currentIndex={currentIndex}
+                    type={'third'}
+                    showAnswer={showAnswer}
+                    answerHandler={answerHandler}
+                    nextAnimation={nextAnimation}
+                    liveQuestion={question}
+                    liveAnswer={answer}
+                />
             </div>
         </div>
     )
