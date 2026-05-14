@@ -5,10 +5,8 @@ import FlashCard from "../components/FlashCard"
 const Practice = () => {
     const context = useContext(cardContext)
     if (!context) return
-    const { cards } = context
+    const { cards, showAnswer, animationHandler, nextAnimation, answerHandler } = context
     const [currentIndex, setcurrentIndex] = useState(0)
-    const [showAnswer, setShowAnswer] = useState(false)
-    const [nextAnimation, setNextAnimation] = useState(false)
     const [previuosAnimation, setPreviuosAnimation] = useState(false)
     const [shuffle, setShuffle] = useState([])
     useEffect(() => {
@@ -55,15 +53,15 @@ const Practice = () => {
             alert('finish')
             return
         }
-        setNextAnimation(true)
+        animationHandler()
         setTimeout(() => {
-            setNextAnimation(false)
+            animationHandler()
         }, 700);
         setTimeout(() => {
             setcurrentIndex(prev => prev + 1)
         }, 700)
 
-        if (showAnswer) setShowAnswer(false)
+        if (showAnswer) answerHandler()
     }
 
     function previousHandler() {
@@ -78,12 +76,12 @@ const Practice = () => {
         setTimeout(() => {
             setcurrentIndex(prev => prev - 1)
         }, 950)
-        if (showAnswer) setShowAnswer(false)
+        if (showAnswer) answerHandler()
 
     }
 
     function showHandler() {
-        setShowAnswer(prev => !prev)
+        answerHandler()
     }
 
     return (
@@ -120,7 +118,7 @@ const Practice = () => {
                         currentIndex={currentIndex}
                         type={'third'}
                         showAnswer={showAnswer}
-                        setShowAnswer={setShowAnswer}
+                        answerHandler={answerHandler}
                         nextAnimation={nextAnimation}
                     />
                     <FlashCard
