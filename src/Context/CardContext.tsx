@@ -27,6 +27,8 @@ export const cardContext = createContext<CardContextProp | undefined>(undefined)
 // Providing add,edit and remove functions and cards list
 const CardProvider = ({ children }: Prop) => {
     const [cards, setCards] = useState<Card[]>([])
+    const [showAnswer, setShowAnswer] = useState(false)
+    const [nextAnimation, setNextAnimation] = useState(false)
 
     useEffect(() => {
         async function fetchCards() {
@@ -94,9 +96,14 @@ const CardProvider = ({ children }: Prop) => {
             )
         )
     }
-
+    function animationHandler() {
+        setNextAnimation(prev => !prev)
+    }
+    function answerHandler() {
+        setShowAnswer(prev => !prev)
+    }
     return (
-        <cardContext.Provider value={{ addCard, editCard, removeCard, cards }}>
+        <cardContext.Provider value={{ addCard, editCard, removeCard, cards, showAnswer, animationHandler, nextAnimation, answerHandler }}>
             {children}
         </cardContext.Provider>
 
