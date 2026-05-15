@@ -53,8 +53,8 @@ nav {
 }
 
 nav a {
-    margin: 0 50px;
-    font-size: 40px;
+    margin: 0 clamp(20px, 5vw, 50px);
+    font-size: max(25px, 2.6vw);
     text-decoration: none;
     color: #ffffff64;
 }
@@ -102,7 +102,7 @@ nav a.active {
 
 .new-card-form input {
     height: 110px;
-    width: 55%;
+    width: max(300px, 55%);
     border-radius: 10px;
     margin-top: 10px;
     background-color: rgba(255, 255, 255, 0.94);
@@ -460,8 +460,76 @@ button {
     }
 }
 
-@media (max-width:768px) {
+@media (max-width:1024px) {
+    .container {
+        grid-template-columns: 45% 55%;
+        column-gap: min(125px, 2vw);
+    }
+
+    .page {
+        padding-top: 72px;
+    }
+
+}
+
+@media (max-width:412px) {
     .container {
         grid-template-columns: 1fr;
+    }
+
+    .page {
+        padding-top: 100px;
+    }
+
+    .new-card-form input {
+        height: 80px;
+        width: 75%;
+    }
+
+    .cards-preview .sticky-card {
+        width: 250px;
+        height: 300px;
+        left: 10%;
+    }
+
+    .card .card-content {
+        height: 85%;
+        padding-top: 0;
+    }
+
+    .card-content label {
+        font-size: 30px;
+    }
+
+    .card-content p {
+        width: 200px;
+        height: 40px;
+        font-size: 22px;
+        padding: 5px;
+        padding-left: 7px;
+        border-radius: 10px;
+    }
+
+    .btn-container {
+        height: 35px;
+    }
+
+    .btn-container button {
+        font-size: 25px;
+    }
+
+    .practice-container .practice-card {
+        height: 58%;
+        margin-top: 0;
+        width: 100%;
+    }
+
+    .practice-container .practice-card .sticky-card {
+        left: 3%;
+    }
+
+    .card-footer .show-answer {
+        height: 50px;
+        font-size: 23px;
     }
 }
