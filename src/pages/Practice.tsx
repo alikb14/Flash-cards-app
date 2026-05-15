@@ -54,7 +54,9 @@ const Practice = () => {
     }
 
     function nextHandler() {
-        if (currentIndex >= shuffle.length - 1) {
+        if (shuffle.length == 0) {
+            return
+        } else if (currentIndex >= shuffle.length - 1) {
             alert('finish')
             return
         }
@@ -70,7 +72,9 @@ const Practice = () => {
     }
 
     function previousHandler() {
-        if (currentIndex == 0) {
+        if (shuffle.length == 0) {
+            return
+        } else if (currentIndex == 0) {
             alert('no card to show')
             return
         }
@@ -86,13 +90,14 @@ const Practice = () => {
     }
 
     function showHandler() {
+        if (shuffle.length == 0) return
         answerHandler()
     }
 
     return (
         <div className="practice-container">
             <div className="progress-bar">
-                <span>{currentIndex + 1}/{shuffle.length}</span>
+                <span>{shuffle.length == 0 ? 0 : currentIndex + 1}/{shuffle.length}</span>
                 <div className="bar">
                     <div className="inner-bar" style={{ "--width": `${Math.floor((((currentIndex + 1) * 100) / shuffle.length))}%` } as CSSProperties & Record<string, string>}></div>
                 </div>
@@ -138,12 +143,12 @@ const Practice = () => {
                         type={'fourth'}
                         previuosAnimation={previuosAnimation}
                     />
-                </> : ''}
+                </> : <><h1>Please enter the first card</h1></>}
             </div>
             <div className="card-footer">
-                <img id="previous-btn" src="./src/assets/previous.png" alt="previous-icon" />
+                <img onClick={previousHandler} id="previous-btn" src="./src/assets/previous.png" alt="previous-icon" />
                 <button className="show-answer" onClick={showHandler}>{showAnswer ? 'Hide Answer' : 'Show Answer'}</button>
-                <img id="next-btn" src="./src/assets/next.png" alt="next-icon" />
+                <img onClick={nextHandler} id="next-btn" src="./src/assets/next.png" alt="next-icon" />
             </div>
         </div>
     )

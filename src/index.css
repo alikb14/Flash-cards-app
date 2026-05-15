@@ -226,7 +226,9 @@ button:focus {
     justify-items: center;
     position: relative;
 }
-
+.cards-container h1{
+    color: var(--text-color)
+}
 .card {
     width: 250px;
     height: 320px;
@@ -362,12 +364,17 @@ button {
 .practice-container .practice-card {
     display: flex;
     position: relative;
+    align-items: center;
     width: 25%;
     height: 70%;
 }
 
 .practice-container .practice-card {
     margin-top: -30px;
+}
+
+.practice-card h1 {
+    color: var(--text-color);
 }
 
 .card-footer {
