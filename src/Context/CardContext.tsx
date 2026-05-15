@@ -32,7 +32,7 @@ interface CardContextProp {
 
 export const cardContext = createContext<CardContextProp | undefined>(undefined)
 
-// Providing add,edit and remove functions and cards list
+// Providing add,editو remove, next animation and answer animation functions and cards list
 const CardProvider = ({ children }: Prop) => {
     const [cards, setCards] = useState<Card[]>([])
     const [showAnswer, setShowAnswer] = useState(false)

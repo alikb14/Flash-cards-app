@@ -1,5 +1,6 @@
 import React, { useRef } from "react"
 import { type Card } from "../Context/CardContext"
+
 interface CardItemProps {
     card: Card,
     question: string,
@@ -11,16 +12,19 @@ interface CardItemProps {
     setEditingId: React.Dispatch<React.SetStateAction<string | null>>,
     style: string
 }
+
 const CardItem = ({ card, question, answer, editCard, removeCard, className, style, editingId, setEditingId }: CardItemProps) => {
+
     const questionInputRef = useRef<HTMLParagraphElement>(null)
     const answerInputRef = useRef<HTMLParagraphElement>(null)
     const isEditing = editingId === card.id
 
     function editHandler() {
+
         const questionInput = questionInputRef.current
         const answerInput = answerInputRef.current
-        if (!questionInput || !answerInput) return
 
+        if (!questionInput || !answerInput) return
         if (!isEditing && editingId !== null) return
 
         if (!isEditing) {
@@ -77,6 +81,7 @@ const CardItem = ({ card, question, answer, editCard, removeCard, className, sty
         }
     }
     return (
+        // specify the class for the styling depending on the index of the card
         <div className="test">
             <div className={`card ${className == 0 ? 'fourth-card' :
                 className == 1 ? 'third-card' :
@@ -91,11 +96,13 @@ const CardItem = ({ card, question, answer, editCard, removeCard, className, sty
                 </div>
             </div>
             <div className="btn-container">
+                {/* edit and save Btns */}
                 <button
                     onClick={editHandler}
                     className={isEditing ? 'fade-out' : 'fade-in'}>
                     {isEditing ? 'Save' : 'Edit'}
                 </button>
+                {/* displaying cancele btn if the card is editable */}
                 <button onClick={canceleHandler} className={`${isEditing ? 'cancele-edit' : 'hide-cancele'}`} > Cancele</button>
                 <button onClick={removeHandler}>Remove</button>
             </div>

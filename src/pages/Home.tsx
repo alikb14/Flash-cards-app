@@ -6,11 +6,12 @@ import FlashCard from "../components/FlashCard"
 
 export default function Home() {
 
+    // Real time answer and question text on the card
     const [question, setQuestion] = useState<string>('')
     const [answer, setAnswer] = useState<string>('')
     const [currentIndex, setCurrentIndex] = useState(0)
     const navigate = useNavigate()
-
+// sample cards used to preview the real flashcards
     const example = [
         {
             "id": "4",
@@ -48,6 +49,7 @@ export default function Home() {
             "id": "1"
         }
     ]
+
     const [cardsToShow, setCardsToShow] = useState<Card[]>(example)
 
     const context = useContext(cardContext)
@@ -65,10 +67,13 @@ export default function Home() {
 
         addCard(newCard)
 
+        // next animation
         animationHandler()
         setTimeout(() => {
             animationHandler()
         }, 700);
+
+        // extend the array if reached the end
         setTimeout(() => {
             setCurrentIndex(prev => {
                 if (prev >= cardsToShow.length - 1) setCardsToShow(prev => [...prev, ...example])
@@ -104,6 +109,7 @@ export default function Home() {
                 </div>
                 <button>Add</button>
             </form>
+            
             <div onClick={() => navigate('/cards')} className="cards-preview">
                 <FlashCard
                     key={`${currentIndex + 3}`}

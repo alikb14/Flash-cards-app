@@ -7,14 +7,18 @@ const Practice = () => {
     const context = useContext(cardContext)
     if (!context) return
     const { cards, showAnswer, animationHandler, nextAnimation, answerHandler } = context
+
     const [currentIndex, setcurrentIndex] = useState(0)
     const [previuosAnimation, setPreviuosAnimation] = useState(false)
     const [shuffle, setShuffle] = useState<Card[]>([])
+
     useEffect(() => {
         if (cards.length > 0) {
             setShuffle(shuffleCards(cards))
         }
     }, [cards])
+
+    // Create a shuffled array of cards and assign repeating themes
     function shuffleCards(array: Card[]): Card[] {
         const theme = [{
             background: '#f4c2df',
@@ -93,6 +97,7 @@ const Practice = () => {
                     <div className="inner-bar" style={{ "--width": `${Math.floor((((currentIndex + 1) * 100) / shuffle.length))}%` } as CSSProperties & Record<string, string>}></div>
                 </div>
             </div>
+            {/* displaying the cards if exist */}
             <div className="practice-card">
                 {shuffle.length > 0 ? <>
                     {shuffle[currentIndex + 3] &&
