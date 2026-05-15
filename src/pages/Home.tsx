@@ -11,7 +11,7 @@ export default function Home() {
     const [answer, setAnswer] = useState<string>('')
     const [currentIndex, setCurrentIndex] = useState(0)
     const navigate = useNavigate()
-// sample cards used to preview the real flashcards
+    // sample cards used to preview the real flashcards
     const example = [
         {
             "id": "4",
@@ -95,7 +95,8 @@ export default function Home() {
                     <input id="input-question"
                         type="text"
                         value={question}
-                        onChange={(e) => setQuestion(e.target.value)} />
+                        onChange={(e) => setQuestion(e.target.value)}
+                        autoComplete="off" />
 
                 </div>
                 <div>
@@ -105,7 +106,8 @@ export default function Home() {
                         value={answer}
                         onChange={(e) => setAnswer(e.target.value)}
                         onFocus={() => answerHandler()}
-                        onBlur={() => answerHandler()} />
+                        onBlur={() => answerHandler()}
+                        autoComplete="off" />
                 </div>
                 <button>Add</button>
             </form>
