@@ -91,8 +91,8 @@ export default function Home() {
         <div className="container page">
             <form onSubmit={submitHandler} className="new-card-form">
                 <div>
-                    <label htmlFor="input-quesstion">Question:</label>
-                    <input id="input-quesstion"
+                    <label htmlFor="input-question">Question:</label>
+                    <input id="input-question"
                         type="text"
                         value={question}
                         onChange={(e) => setQuestion(e.target.value)} />
@@ -109,7 +109,7 @@ export default function Home() {
                 </div>
                 <button>Add</button>
             </form>
-            
+
             <div onClick={() => navigate('/cards')} className="cards-preview">
                 <FlashCard
                     key={`${currentIndex + 3}`}
