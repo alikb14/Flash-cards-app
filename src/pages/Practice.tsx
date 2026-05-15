@@ -141,9 +141,9 @@ const Practice = () => {
                 </> : ''}
             </div>
             <div className="card-footer">
-                <button onClick={previousHandler} id="previous-btn">Previous</button>
+                <img id="previous-btn" src="./src/assets/previous.png" alt="previous-icon" />
                 <button className="show-answer" onClick={showHandler}>{showAnswer ? 'Hide Answer' : 'Show Answer'}</button>
-                <button onClick={nextHandler} id="next-btn">Next</button>
+                <img id="next-btn" src="./src/assets/next.png" alt="next-icon" />
             </div>
         </div>
     )
