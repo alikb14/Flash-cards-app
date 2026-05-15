@@ -1,6 +1,6 @@
-import React, { useContext, useRef, useState } from "react"
+import React, { useContext, useState } from "react"
 import { cardContext } from "../Context/CardContext"
-import { type NewCard } from "../Context/CardContext"
+import { type NewCard, type Card } from "../Context/CardContext"
 import { useNavigate } from "react-router-dom"
 import FlashCard from "../components/FlashCard"
 
@@ -48,11 +48,11 @@ export default function Home() {
             "id": "1"
         }
     ]
-    const [cardsToShow, setCardsToShow] = useState(example)
+    const [cardsToShow, setCardsToShow] = useState<Card[]>(example)
 
     const context = useContext(cardContext)
     if (!context) return <p>Loading...</p>
-    const { addCard, showAnswer, animationHandler, nextAnimation, answerHandler, liveQuestion, liveAnswer } = context
+    const { addCard, showAnswer, animationHandler, nextAnimation, answerHandler } = context
 
     // handle new card data
     function submitHandler(e: React.SubmitEvent<HTMLFormElement>) {
@@ -77,6 +77,8 @@ export default function Home() {
 
             })
         }, 700);
+        setQuestion('')
+        setAnswer('')
     }
 
 
@@ -127,7 +129,6 @@ export default function Home() {
                     currentIndex={currentIndex}
                     type={'third'}
                     showAnswer={showAnswer}
-                    answerHandler={answerHandler}
                     nextAnimation={nextAnimation}
                     liveQuestion={question}
                     liveAnswer={answer}

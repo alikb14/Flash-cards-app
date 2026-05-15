@@ -7,7 +7,7 @@ export default function MyCards() {
     const context = useContext(cardContext)
     if (!context) return <p>Loading...</p>
     const { cards, editCard, removeCard } = context
-    const [editingId, setEditingId] = useState(null)
+    const [editingId, setEditingId] = useState<string|null>(null)
 
 
     const colors = ['#f4c2df', '#cfecf3', '#daf9de', '#f7e8da']

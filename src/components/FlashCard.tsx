@@ -1,7 +1,20 @@
-const FlashCard = ({ cards, currentIndex, type, showAnswer, setShowAnswer, nextAnimation, previuosAnimation, liveQuestion, liveAnswer }) => {
+import type { CSSProperties } from "react"
+import type React from "react"
+import type { Card } from "../Context/CardContext"
+interface FlashCardProps {
+    cards: Card[],
+    currentIndex: number,
+    type: string,
+    showAnswer?: boolean,
+    nextAnimation?: boolean,
+    previuosAnimation?: boolean,
+    liveQuestion?: string,
+    liveAnswer?: string
+}
+const FlashCard = ({ cards, currentIndex, type, showAnswer, nextAnimation, previuosAnimation, liveQuestion, liveAnswer }: FlashCardProps) => {
 
     // check and set the card based on the index
-    const currentCard = type === 'zero' ? cards[(currentIndex + 3) % cards.length]
+    const currentCard: Card = type === 'zero' ? cards[(currentIndex + 3) % cards.length]
         : type === 'first' ? cards[(currentIndex + 2) % cards.length]
             : type === 'second' ? cards[(currentIndex + 1) % cards.length]
                 : type === 'third' ? cards[currentIndex % cards.length] : cards[(currentIndex - 1) % cards.length] && type === 'fourth' ? cards[currentIndex - 1] : cards[currentIndex]
@@ -17,25 +30,25 @@ const FlashCard = ({ cards, currentIndex, type, showAnswer, setShowAnswer, nextA
     return (
         <div className={`sticky-card ${type}-card ${answerStatus} ${nextAnimationStatus} ${previousAnimationStatus}`}
             style={{
-                "--index": index,
-                backgroundColor: currentCard.theme.background,
+                "--index": index as React.CSSProperties,
+                backgroundColor: currentCard.theme?.background,
                 opacity: type === 'zero' || type === 'fourth' ? 0 : undefined,
                 // transform: type === 'zero' ? 'scale(0.5)' : undefined,
                 scale: type === 'zero' || type === 'fourth' ? 0.5 : undefined
-            }}>
+            } as CSSProperties}>
             <div className="card-content front">
                 <label htmlFor=""
-                    style={{ color: currentCard.theme.text }} >Question</label>
+                    style={{ color: currentCard.theme?.text }} >Question</label>
                 <p
-                    style={{ color: currentCard.theme.text, boxShadow: `inset 1px 1px 3px ${currentCard.theme.text}` }}
+                    style={{ color: currentCard.theme?.text, boxShadow: `inset 1px 1px 3px ${currentCard.theme?.text}` }}
                 >{liveQuestion && type === 'third' ? liveQuestion : currentCard.question}</p>
             </div>
             <div className="card-content back">
                 <label htmlFor=""
-                    style={{ color: currentCard.theme.text }}
+                    style={{ color: currentCard.theme?.text }}
                 >Answer</label>
                 <p
-                    style={{ color: currentCard.theme.text, boxShadow: `inset 1px 1px 3px ${currentCard.theme.text}` }}
+                    style={{ color: currentCard.theme?.text, boxShadow: `inset 1px 1px 3px ${currentCard.theme?.text}` }}
                 >{liveAnswer && type === 'third' ? liveAnswer : currentCard.answer}</p>
             </div>
         </div>

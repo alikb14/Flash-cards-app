@@ -1,4 +1,4 @@
-import React, { useRef, useState, type CSSProperties } from "react"
+import React, { useRef } from "react"
 import { type Card } from "../Context/CardContext"
 interface CardItemProps {
     card: Card,
@@ -6,7 +6,10 @@ interface CardItemProps {
     answer: string,
     editCard: (card: Card) => Promise<void>,
     removeCard: (id: string) => Promise<void>,
-    style: CSSProperties
+    className: number,
+    editingId: string | null,
+    setEditingId: React.Dispatch<React.SetStateAction<string | null>>,
+    style: string
 }
 const CardItem = ({ card, question, answer, editCard, removeCard, className, style, editingId, setEditingId }: CardItemProps) => {
     const questionInputRef = useRef<HTMLParagraphElement>(null)

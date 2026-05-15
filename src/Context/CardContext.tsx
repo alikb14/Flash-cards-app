@@ -3,7 +3,11 @@ import { createContext, useEffect, useState, type ReactNode } from "react";
 export interface Card {
     id: string,
     question: string,
-    answer: string
+    answer: string,
+    theme?: {
+        background: string
+        text: string
+    }
 }
 
 export interface NewCard {
@@ -19,7 +23,11 @@ interface CardContextProp {
     cards: Card[],
     addCard: (card: NewCard) => Promise<void>,
     editCard: (card: Card) => Promise<void>,
-    removeCard: (id: string) => Promise<void>
+    removeCard: (id: string) => Promise<void>,
+    showAnswer: boolean,
+    animationHandler: () => void,
+    nextAnimation: boolean,
+    answerHandler: () => void
 }
 
 export const cardContext = createContext<CardContextProp | undefined>(undefined)

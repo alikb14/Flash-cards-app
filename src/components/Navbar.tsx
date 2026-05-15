@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 
 export default function Navbar() {
@@ -9,7 +9,7 @@ export default function Navbar() {
     // line position
     useEffect(() => {
         document.fonts.ready.then(() => {
-            const active = document.querySelector('.active')
+            const active = document.querySelector('.active') as HTMLElement
 
             if (active) {
                 setWidth(active.offsetWidth)

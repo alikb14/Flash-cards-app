@@ -1,5 +1,6 @@
-import { useContext, useEffect, useState } from "react"
+import { useContext, useEffect, useState, type CSSProperties } from "react"
 import { cardContext } from "../Context/CardContext"
+import type { Card } from "../Context/CardContext"
 import FlashCard from "../components/FlashCard"
 
 const Practice = () => {
@@ -8,13 +9,13 @@ const Practice = () => {
     const { cards, showAnswer, animationHandler, nextAnimation, answerHandler } = context
     const [currentIndex, setcurrentIndex] = useState(0)
     const [previuosAnimation, setPreviuosAnimation] = useState(false)
-    const [shuffle, setShuffle] = useState([])
+    const [shuffle, setShuffle] = useState<Card[]>([])
     useEffect(() => {
         if (cards.length > 0) {
             setShuffle(shuffleCards(cards))
         }
     }, [cards])
-    function shuffleCards(array) {
+    function shuffleCards(array: Card[]): Card[] {
         const theme = [{
             background: '#f4c2df',
             text: '#d3509b'
@@ -87,38 +88,42 @@ const Practice = () => {
     return (
         <div className="practice-container">
             <div className="progress-bar">
-                <span>{((currentIndex + 1) * 100) / shuffle?.length}%</span>
+                <span>{currentIndex + 1}/{shuffle.length}</span>
                 <div className="bar">
-                    <div className="inner-bar"></div>
+                    <div className="inner-bar" style={{ "--width": `${Math.floor((((currentIndex + 1) * 100) / shuffle.length))}%` } as CSSProperties & Record<string, string>}></div>
                 </div>
             </div>
             <div className="practice-card">
                 {shuffle.length > 0 ? <>
-                    <FlashCard
-                        key={shuffle[currentIndex + 3]?.id}
-                        cards={shuffle}
-                        currentIndex={currentIndex}
-                        type={'zero'}
-                    />
-                    <FlashCard
-                        key={shuffle[currentIndex + 2]?.id}
-                        cards={shuffle}
-                        currentIndex={currentIndex}
-                        type={'first'}
-                    />
-                    <FlashCard
-                        key={shuffle[currentIndex + 1]?.id}
-                        cards={shuffle}
-                        currentIndex={currentIndex}
-                        type={'second'}
-                    />
+                    {shuffle[currentIndex + 3] &&
+                        <FlashCard
+                            key={shuffle[currentIndex + 3]?.id}
+                            cards={shuffle}
+                            currentIndex={currentIndex}
+                            type={'zero'}
+                        />}
+                    {shuffle[currentIndex + 2] &&
+                        <FlashCard
+                            key={shuffle[currentIndex + 2]?.id}
+                            cards={shuffle}
+                            currentIndex={currentIndex}
+                            type={'first'}
+                        />
+                    }
+                    {shuffle[currentIndex + 1] &&
+                        <FlashCard
+                            key={shuffle[currentIndex + 1]?.id}
+                            cards={shuffle}
+                            currentIndex={currentIndex}
+                            type={'second'}
+                        />
+                    }
                     <FlashCard
                         key={shuffle[currentIndex]?.id}
                         cards={shuffle}
                         currentIndex={currentIndex}
                         type={'third'}
                         showAnswer={showAnswer}
-                        answerHandler={answerHandler}
                         nextAnimation={nextAnimation}
                     />
                     <FlashCard
