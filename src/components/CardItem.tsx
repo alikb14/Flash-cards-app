@@ -55,7 +55,14 @@ const CardItem = ({ card, question, answer, editCard, removeCard, className, sty
         }
 
     }
-    function canceleHandler() {
+    function cancelHandler(card: Card) {
+        const questionInput = questionInputRef.current
+        const answerInput = answerInputRef.current
+        if (!questionInput || !answerInput) return
+
+        questionInput.textContent = card.question
+        answerInput.textContent = card.answer
+
         setEditingId(null)
     }
     function removeHandler() {
@@ -102,8 +109,8 @@ const CardItem = ({ card, question, answer, editCard, removeCard, className, sty
                     className={isEditing ? 'fade-out' : 'fade-in'}>
                     {isEditing ? 'Save' : 'Edit'}
                 </button>
-                {/* displaying cancele btn if the card is editable */}
-                <button onClick={canceleHandler} className={`${isEditing ? 'cancele-edit' : 'hide-cancele'}`} > Cancele</button>
+                {/* displaying cancel btn if the card is editable */}
+                <button onClick={() => cancelHandler(card)} className={`${isEditing ? 'cancel-edit' : 'hide-cancel'}`} > Cancel</button>
                 <button onClick={removeHandler}>Remove</button>
             </div>
         </div >
