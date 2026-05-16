@@ -59,7 +59,8 @@ export default function Home() {
     // handle new card data
     function submitHandler(e: React.SubmitEvent<HTMLFormElement>) {
         e.preventDefault()
-
+        if (!question || !answer) return
+        
         const newCard: NewCard = {
             question: question,
             answer: answer
@@ -92,7 +93,7 @@ export default function Home() {
             <form onSubmit={submitHandler} className="new-card-form">
                 <div>
                     <label htmlFor="input-question">Question:</label>
-                    <input id="input-question"
+                    <input required id="input-question"
                         type="text"
                         value={question}
                         onChange={(e) => setQuestion(e.target.value)}
@@ -101,7 +102,7 @@ export default function Home() {
                 </div>
                 <div>
                     <label htmlFor="input-response">Response:</label>
-                    <input id="input-response"
+                    <input required id="input-response"
                         type="text"
                         value={answer}
                         onChange={(e) => setAnswer(e.target.value)}
