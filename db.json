@@ -1,25 +1,4 @@
 {
-  "cards": [
-    {
-      "id": "DB3P8rjI1Tg",
-      "question": "سگ4",
-      "answer": "تست"
-    },
-    {
-      "id": "Jw0GIjgZnNo",
-      "question": "تست3",
-      "answer": "تست"
-    },
-    {
-      "question": "تست4",
-      "answer": "تست",
-      "id": "A8ewkieA5NI"
-    },
-    {
-      "question": "jifsdji",
-      "answer": "jio",
-      "id": "sMZ_d1kL6Lc"
-    }
-  ],
+  "cards": [],
   "$schema": "./node_modules/json-server/schema.json"
 }
