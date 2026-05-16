@@ -2,6 +2,9 @@
 
 A simple flashcard app built with React, TypeScript, and Vite.
 
+Inspired by the Flash Cards project from roadmap.sh:
+https://roadmap.sh/projects/flash-cards
+
 ## Features
 
 - Add new flashcards
